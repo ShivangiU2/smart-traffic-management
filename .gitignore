@@ -1,0 +1,23 @@
+# Python virtual environment
+venv/
+.venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# YOLOv8 weight files
+*.pt
+
+# System logs and user runtime configurations
+*.csv
+lanes_config.json
+
+# Screen captures and screenshots
+*.png
+
+# OS-specific files
+.DS_Store
+Thumbs.db
