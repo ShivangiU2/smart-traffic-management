@@ -299,15 +299,15 @@ def draw_signal_controller_panel(frame, signal_controller, logger):
     cv2.putText(frame, "NEXT LANE:", (label_x, y_start + row_gap * 3), config.TEXT_FONT, 0.4, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
     cv2.putText(frame, next_lane, (val_x, y_start + row_gap * 3), config.TEXT_FONT, 0.45, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
     
-    cv2.line(frame, (hud_x1 + 15, y_start + row_gap * 3.5), (hud_x2 - 15, y_start + row_gap * 3.5), (80, 80, 80), 1)
+    cv2.line(frame, (hud_x1 + 15, int(y_start + row_gap * 3.5)), (hud_x2 - 15, int(y_start + row_gap * 3.5)), (80, 80, 80), 1)
     
     avg_wait = signal_controller.get_average_wait_time()
-    cv2.putText(frame, f"Avg Wait: {avg_wait:.1f}s", (label_x, y_start + row_gap * 4.4), config.TEXT_FONT, 0.38, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
-    cv2.putText(frame, f"Switches: {signal_controller.switch_count}  |  Cycle: {signal_controller.cycle_duration:.1f}s", (label_x, y_start + row_gap * 4.4 + 14), config.TEXT_FONT, 0.38, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
+    cv2.putText(frame, f"Avg Wait: {avg_wait:.1f}s", (label_x, int(y_start + row_gap * 4.4)), config.TEXT_FONT, 0.38, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
+    cv2.putText(frame, f"Switches: {signal_controller.switch_count}  |  Cycle: {signal_controller.cycle_duration:.1f}s", (label_x, int(y_start + row_gap * 4.4 + 14)), config.TEXT_FONT, 0.38, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
     
-    cv2.line(frame, (hud_x1 + 15, y_start + row_gap * 4.4 + 23), (hud_x2 - 15, y_start + row_gap * 4.4 + 23), (80, 80, 80), 1)
+    cv2.line(frame, (hud_x1 + 15, int(y_start + row_gap * 4.4 + 23)), (hud_x2 - 15, int(y_start + row_gap * 4.4 + 23)), (80, 80, 80), 1)
     
-    log_y = y_start + row_gap * 4.4 + 34
+    log_y = int(y_start + row_gap * 4.4 + 34)
     cv2.putText(frame, "LOG:", (label_x, log_y), config.TEXT_FONT, 0.35, config.HUD_LABEL_COLOR, 1, cv2.LINE_AA)
     cv2.putText(frame, logger.latest_event_str, (hud_x1 + 55, log_y), config.TEXT_FONT, 0.35, config.HUD_VALUE_COLOR, 1, cv2.LINE_AA)
 
